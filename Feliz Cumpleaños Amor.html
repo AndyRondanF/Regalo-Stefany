@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#160d25">
+<title>Una sorpresa para ti ❤️</title>
+<style>
+:root{--bg:#100a1b;--panel:#1d1230;--pink:#ff6fae;--rose:#ffb6d2;--cream:#fff2f7;--muted:#cbb9d5}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(circle at 15% 10%,#3a1746 0,transparent 32%),radial-gradient(circle at 90% 45%,#35152f 0,transparent 28%),var(--bg);color:var(--cream);font-family:Georgia,'Times New Roman',serif;min-height:100vh}
+button{font:inherit;cursor:pointer}
+.hidden{display:none!important}
+#gate{min-height:100vh;display:grid;place-items:center;padding:24px}
+.gate-card{width:min(440px,100%);text-align:center;padding:38px 28px;border:1px solid #a64d8055;border-radius:26px;background:#1c1029eF;box-shadow:0 20px 70px #0008}
+.heart{font-size:54px;animation:pulse 1.5s infinite}
+h1,h2{font-weight:normal}
+.gate-card h1{font-size:clamp(2rem,7vw,3rem);margin:12px 0}
+p{line-height:1.7}
+.muted{color:var(--muted)}
+input{width:100%;padding:15px 16px;border-radius:13px;border:1px solid #9d668b;background:#120b1c;color:white;font-size:1rem;text-align:center;margin:12px 0}
+.btn{border:0;border-radius:999px;padding:13px 24px;color:#29101f;background:linear-gradient(135deg,#ffc0d9,#ff6fae);font-weight:bold;box-shadow:0 8px 25px #ff6fae33}
+.error{color:#ff9fbd;min-height:24px;font-family:Arial,sans-serif;font-size:.9rem}
+header{padding:20px 7vw;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff12}
+.brand{letter-spacing:2px;color:var(--rose);font-size:.9rem}
+nav a{color:var(--muted);text-decoration:none;margin-left:18px;font: .9rem Arial,sans-serif}
+.hero{min-height:76vh;display:grid;place-items:center;text-align:center;padding:70px 22px;position:relative;overflow:hidden}
+.hero-inner{max-width:780px;position:relative;z-index:1}
+.eyebrow{letter-spacing:4px;text-transform:uppercase;color:var(--rose);font: .75rem Arial,sans-serif}
+.hero h1{font-size:clamp(3rem,10vw,6.5rem);line-height:1.03;margin:20px 0}
+.hero h1 span{color:var(--pink);font-style:italic}
+.hero p{font-size:1.12rem;color:var(--muted);max-width:570px;margin:0 auto 28px}
+section{padding:70px 7vw}
+.section-title{text-align:center;font-size:clamp(2rem,5vw,3rem);margin:0 0 14px}
+.section-sub{text-align:center;color:var(--muted);max-width:600px;margin:0 auto 38px}
+.story{max-width:900px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.story article,.letter,.photo-card{background:linear-gradient(145deg,#2a183a,#1b1029);border:1px solid #ffffff12;border-radius:20px;padding:24px}
+.story .num{color:var(--pink);font-size:1.5rem}
+.story h3{font-weight:normal;font-size:1.25rem}
+.story p{color:var(--muted);font-size:.95rem}
+.gallery {
+    width: 40%;
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    align-items: start;
+}
+.photo {
+    width: 100%;
+    height: 220px;
+    min-height: 220px;
+    position: relative;
+    overflow: hidden;
+    display: block;
+    box-sizing: border-box;
+    border-radius: 15px;
+    background: #251a3d;
+}
+
+.photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+@media (max-width: 700px) {
+    .gallery {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .photo {
+        height: 250px;
+        min-height: 250px;
+    }
+}
+.letter-wrap{max-width:760px;margin:auto}
+.letter{padding:clamp(25px,6vw,55px);text-align:center}
+.letter .salute{color:var(--pink);font-size:1.5rem;font-style:italic}
+.letter p{font-size:1.08rem;color:#f4dfeb}
+.signature{font-size:1.6rem;color:var(--rose);font-style:italic;margin-top:30px}
+footer{text-align:center;padding:35px 20px;color:#a994b5;border-top:1px solid #ffffff12;font: .85rem Arial,sans-serif}
+.float-heart{position:fixed;bottom:-30px;color:#ff75ad;opacity:.55;pointer-events:none;animation:rise 9s linear infinite;z-index:0}
+@keyframes pulse{50%{transform:scale(1.13)}}
+@keyframes rise{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+@media(max-width:700px){header{padding:18px 5vw}nav a{margin-left:10px;font-size:.78rem}.story,.gallery{grid-template-columns:1fr}.photo{height:190px}.hero{min-height:70vh}}
+</style>
+</head>
+<body>
+  <audio id="musicaFondo" autoplay loop>
+    <source src="Musica/Ed Sheeran - Photograph.mp3" type="audio/mpeg">
+</audio>
+<div id="gate">
+  <div class="gate-card">
+    <div class="heart">♥</div>
+    <div class="eyebrow">Una pequeña sorpresa</div>
+    <h1>Hola, <span style="color:var(--pink)">Stefany</span></h1>
+    <p class="muted">Preparé algo especial para ti. Hay recuerdos, palabras y mucho amor detrás de esta puerta.</p>
+    <p class="muted" style="margin-bottom:4px">Escribe la contraseña para descubrirlo</p>
+    <input id="password" type="password" placeholder="Nuestra contraseña" autocomplete="off">
+    <button class="btn" onclick="unlock()">Abrir mi sorpresa ♥</button>
+    <div class="error" id="error"></div>
+    <p class="muted" style="font-size:.75rem">Pista: una palabra que nos une ❤️</p>
+  </div>
+</div>
+
+<div id="site" class="hidden">
+<header>
+  <div class="brand">PARA TI, CON AMOR ♥</div>
+  <nav><a href="#historia">Nuestra historia</a><a href="#recuerdos">Recuerdos</a><a href="#carta">Mi carta</a></nav>
+</header>
+<main>
+<section class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Hoy celebramos a alguien increíble</div>
+    <h1>Feliz cumpleaños,<br><span>mi Stefany</span> ♥</h1>
+    <p>Si pudiera regalarte algo, sería la posibilidad de verte sonreír todos los días. Hoy quiero recordarte lo especial que eres para mí.</p>
+    <a href="#carta"><button class="btn">Tengo algo que decirte</button></a>
+  </div>
+</section>
+<section id="historia">
+  <h2 class="section-title">Nuestra pequeña historia</h2>
+  <p class="section-sub">Cada recuerdo tiene un lugar especial. Estos son algunos capítulos de algo que seguimos escribiendo juntos.</p>
+  <div class="story">
+    <article><div class="num">01 ♥</div><h3>Cuando todo comenzó</h3><p>Cuando sin pensarlo nos conocimos en una reunion organizada por nuestros amigos en común, recuerdo que tu ni me miraste y yo tampoco ambos botados jaja luego de ese dia salimos nuevamente pero por invitaciones de nuestros amigos y recien en la segunda salida pudimos conocernos😊</p></article>
+    <article><div class="num">02 ♥</div><h3>Momentos que guardo</h3><p>Cuando nos fuimos de viaje a Churin, tu queriendo viajar y yo queriendo probar el caliche jaja, recuerdo que yo queria irme con el grupo de guia turistica a pasear al cementerio y tu no querias🤣 , recuerdo tu risa cuando me tomaste una foto con la estatua de la plaza fue tanta la risa que tuviste que ir al baño😂 </p></article>
+    <article><div class="num">03 ♥</div><h3>Lo que viene</h3><p>Espero que Dios nos siga bendiciendo dia a dia, que nos de fortaleza para poder superar los problemas que se nos presenten como pareja, Dios mediante podremos visitar nuevos lugares y que tengamos mas momentos para recordar y seguir sonriendo.  Te Amo💜</p></article>
+  </div>
+</section>
+<section id="recuerdos">
+
+  <h2 class="section-title">Nuestros recuerdos</h2>
+
+  <p class="section-sub">
+    Cada fotografía guarda un momento especial de nuestra historia.
+  </p>
+
+  <div class="gallery">
+
+    <div class="photo">
+      <img src="fotos/1.jpeg" alt="Nuestro recuerdo favorito">
+    </div>
+
+    <div class="photo">
+      <img src="fotos/2.jpeg" alt="Un día especial">
+    </div>
+
+    <div class="photo">
+      <img src="fotos/matri.jpeg" alt="Una sonrisa que amo">
+    </div>
+
+  </div>
+
+</section>
+<section id="carta">
+  <h2 class="section-title">Unas palabras para ti</h2>
+  <p class="section-sub">Lee esto despacito. Lo hice pensando en ti.</p>
+  <div class="letter-wrap"><div class="letter">
+    <div class="salute">Mi querida Stefany:</div>
+    <p>Hoy es tu día, y quiero desearte un cumpleaños lleno de alegría, tranquilidad y sueños cumplidos.</p>
+    <p>Gracias por cada sonrisa, por los momentos que compartimos y por hacer que tantos días tengan algo bonito. Espero que nunca olvides lo valiosa, única y maravillosa que eres.</p>
+    <p>Deseo acompañarte en muchos cumpleaños más, celebrar tus logros, apoyarte en los días difíciles y seguir creando recuerdos contigo.</p>
+    <p>Que la vida te devuelva multiplicado todo lo bonito que das. Hoy y siempre, mereces lo mejor.</p>
+    <div class="signature">Con todo mi amor ♥<br>Andy</div>
+  </div></div>
+</section>
+</main>
+<footer>Hecho especialmente para ti · <span style="color:var(--pink)">Siempre juntos ♥</span></footer>
+</div>
+<script>
+// CAMBIA ESTA CONTRASEÑA antes de compartir la página.
+const PASSWORD = "amor";
+function unlock(){
+  const value=document.getElementById('password').value;
+  if(value===PASSWORD){
+    document.getElementById('gate').classList.add('hidden');
+    document.getElementById('site').classList.remove('hidden');
+    window.scrollTo(0,0);
+    hearts();
+  }else{
+    document.getElementById('error').textContent="Esa no es la contraseña. Inténtalo otra vez ❤️";
+  }
+}
+document.getElementById('password').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
+function hearts(){
+  setInterval(()=>{
+    const h=document.createElement('div');h.className='float-heart';h.textContent='♥';
+    h.style.left=Math.random()*100+'vw';h.style.fontSize=(12+Math.random()*20)+'px';
+    h.style.animationDuration=(6+Math.random()*6)+'s';document.body.appendChild(h);
+    setTimeout(()=>h.remove(),12000);
+  },850);
+}
+</script>
+</body>
+</html>
