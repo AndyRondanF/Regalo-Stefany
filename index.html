@@ -91,8 +91,8 @@ footer{text-align:center;padding:35px 20px;color:#a994b5;border-top:1px solid #f
 </style>
 </head>
 <body>
-  <audio id="musicaFondo" autoplay loop>
-    <source src="Musica/Ed Sheeran - Photograph.mp3" type="audio/mpeg">
+  <audio id="musicaFondo" loop preload="auto">
+    <source src="Musica/Ed%20Sheeran%20-%20Photograph.mp3" type="audio/mpeg">
 </audio>
 <div id="gate">
   <div class="gate-card">
@@ -194,6 +194,17 @@ function hearts(){
     setTimeout(()=>h.remove(),12000);
   },850);
 }
+    window.addEventListener("load", function() {
+
+    const musica = document.getElementById("musicaFondo");
+
+    musica.volume = 0.40;
+
+    musica.play().catch(function(error) {
+        console.log("El navegador bloqueó la reproducción automática.");
+    });
+
+});
 </script>
 </body>
 </html>
