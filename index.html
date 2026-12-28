@@ -92,7 +92,7 @@ footer{text-align:center;padding:35px 20px;color:#a994b5;border-top:1px solid #f
 </head>
 <body>
   <audio id="musicaFondo" loop preload="auto">
-    <source src="Musica/Ed%20Sheeran%20-%20Photograph.mp3" type="audio/mpeg">
+    <source src="Musica/Photograph.mp3" type="audio/mpeg">
 </audio>
 <div id="gate">
   <div class="gate-card">
@@ -194,14 +194,25 @@ function hearts(){
     setTimeout(()=>h.remove(),12000);
   },850);
 }
-    window.addEventListener("load", function() {
+    // CONFIGURACIÓN DE MÚSICA
+const musica = document.getElementById("musicaFondo");
 
-    const musica = document.getElementById("musicaFondo");
+musica.volume = 0.50;
 
-    musica.volume = 0.40;
+// Intentar reproducir al abrir la página
+window.addEventListener("load", function() {
 
     musica.play().catch(function(error) {
         console.log("El navegador bloqueó la reproducción automática.");
+    });
+
+});
+
+// Si el navegador bloquea la música, activarla al primer clic
+document.addEventListener("click", function iniciarMusica() {
+
+    musica.play().catch(function(error) {
+        console.log("Esperando interacción para reproducir.");
     });
 
 });
