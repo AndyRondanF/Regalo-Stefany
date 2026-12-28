@@ -175,47 +175,47 @@ footer{text-align:center;padding:35px 20px;color:#a994b5;border-top:1px solid #f
 // CAMBIA ESTA CONTRASEÑA antes de compartir la página.
 const PASSWORD = "amor";
 function unlock(){
-  const value=document.getElementById('password').value;
-  if(value===PASSWORD){
+  const value = document.getElementById('password').value;
+
+  if(value === PASSWORD){
+
     document.getElementById('gate').classList.add('hidden');
     document.getElementById('site').classList.remove('hidden');
+
     window.scrollTo(0,0);
+
+    // Iniciar música al abrir la sorpresa
+    const musica = document.getElementById('musicaFondo');
+    musica.volume = 0.50;
+
+    musica.play().catch(function(error){
+      console.log("Error al reproducir la música:", error);
+    });
+
     hearts();
+
   }else{
-    document.getElementById('error').textContent="Esa no es la contraseña. Inténtalo otra vez ❤️";
+    document.getElementById('error').textContent =
+    "Esa no es la contraseña. Inténtalo otra vez ❤️";
   }
 }
-document.getElementById('password').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
+
+document.getElementById('password').addEventListener('keydown', e => {
+  if(e.key === 'Enter') unlock();
+});
+
 function hearts(){
   setInterval(()=>{
-    const h=document.createElement('div');h.className='float-heart';h.textContent='♥';
-    h.style.left=Math.random()*100+'vw';h.style.fontSize=(12+Math.random()*20)+'px';
-    h.style.animationDuration=(6+Math.random()*6)+'s';document.body.appendChild(h);
+    const h = document.createElement('div');
+    h.className = 'float-heart';
+    h.textContent = '♥';
+    h.style.left = Math.random()*100+'vw';
+    h.style.fontSize = (12+Math.random()*20)+'px';
+    h.style.animationDuration = (6+Math.random()*6)+'s';
+    document.body.appendChild(h);
     setTimeout(()=>h.remove(),12000);
   },850);
 }
-    // CONFIGURACIÓN DE MÚSICA
-const musica = document.getElementById("musicaFondo");
-
-musica.volume = 0.50;
-
-// Intentar reproducir al abrir la página
-window.addEventListener("load", function() {
-
-    musica.play().catch(function(error) {
-        console.log("El navegador bloqueó la reproducción automática.");
-    });
-
-});
-
-// Si el navegador bloquea la música, activarla al primer clic
-document.addEventListener("click", function iniciarMusica() {
-
-    musica.play().catch(function(error) {
-        console.log("Esperando interacción para reproducir.");
-    });
-
-});
 </script>
 </body>
 </html>
